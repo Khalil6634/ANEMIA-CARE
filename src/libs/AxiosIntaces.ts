@@ -1,7 +1,5 @@
 import axios from "axios";
 
-
-
 const axiosInstance = axios.create({
   baseURL: "https://backendanemia-nisr.vercel.app/API/",
   headers: {

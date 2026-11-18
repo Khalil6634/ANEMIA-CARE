@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { mainPageContent } from "@/Content/MainPageContent";
 import { useTtdLogs } from "@/hooks/getTtdLog";
 import { useEffect } from "react";
-import { SlidersHorizontal } from "lucide-react";
+// import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSearchParams } from "react-router";
 
@@ -17,44 +17,46 @@ export const Main = () => {
   useEffect(() => {
     return () => {};
   }, []);
-  console.log(logs);
 
   return (
     <main className="flex-1 px-4 sm:px-6 pt-8 max-sm:mt-0 space-y-6 overflow-y-auto">
       {/* Spacer atas */}
 
-      <div className="h-2"></div>
+      <header className="space-y-3">
+        <div className="h-5"></div>
 
-      {/* Banner Utama */}
-      <div className="relative  bg-linear-to-br from-rose-500 to-pink-600 rounded-2xl p-5 text-white overflow-hidden shadow-lg shadow-rose-200">
-        {/* Dekorasi background lingkaran lembut */}
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
+        {/* Banner Utama */}
+        <div className="relative  bg-linear-to-br from-rose-500 to-pink-600 rounded-2xl p-5 text-white overflow-hidden shadow-lg shadow-rose-200">
+          {/* Dekorasi background lingkaran lembut */}
+          <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
 
-        <div className="relative z-10 flex items-center justify-between">
-          <div className="space-y-1.5 max-w-[65%]">
-            <h2 className="text-xl font-bold tracking-tight">
-              Hai, {username}
-            </h2>
-            <p className="text-xs text-rose-100 font-medium">
-              Jadwal TTD minggu ini:{" "}
-              <span className="underline decoration-white/60 font-semibold">
-                Belum dicatat
-              </span>
-            </p>
+          <div className="relative z-10 flex items-center justify-between">
+            <div className="space-y-1.5 max-w-[65%]">
+              <h2 className="text-xl font-bold tracking-tight">
+                Hai, {username}
+              </h2>
+              <p className="text-xs text-rose-100 font-medium">
+                Jadwal TTD minggu ini:{" "}
+                <span className="underline decoration-white/60 font-semibold">
+                  Belum dicatat
+                </span>
+              </p>
 
-            {/* Tombol Aksi Cepat */}
-            <button className="inline-flex items-center gap-1 text-xs font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm px-3 py-1.5 rounded-xl transition-all mt-2 text-white border border-white/20">
-              <span>Lihat Kalender TTD</span>
-              <span className="text-sm">→</span>
-            </button>
-          </div>
+              {/* Tombol Aksi Cepat */}
+              <button className="inline-flex items-center gap-1 text-xs font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm px-3 py-1.5 rounded-xl transition-all mt-2 text-white border border-white/20">
+                <span>Lihat Kalender TTD</span>
+                <span className="text-sm">→</span>
+              </button>
+            </div>
 
-          {/* Ilustrasi ikon / grafis */}
-          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30 shadow-inner shrink-0">
-            <HeartPulse className="w-8 h-8 sm:w-10 sm:h-10 text-white animate-pulse" />
+            {/* Ilustrasi ikon / grafis */}
+            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30 shadow-inner shrink-0">
+              <HeartPulse className="w-8 h-8 sm:w-10 sm:h-10 text-white animate-pulse" />
+            </div>
           </div>
         </div>
-      </div>
+       
+      </header>
 
       {/* Grid Layout: 1 kolom di HP (turun ke bawah), 2 kolom di layar besar (lg) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -101,7 +103,6 @@ export const Main = () => {
               Statistik & Ringkasan
             </h1>
             <Button variant="ghost" className={"text-rose-500"}>
-              <SlidersHorizontal size={15} />
             </Button>
           </div>
           {/* Hapus h-44 jika membuat area scroll terpotong di dalamnya, atau biarkan flex-1 */}

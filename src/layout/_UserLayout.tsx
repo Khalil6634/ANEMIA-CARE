@@ -2,6 +2,7 @@ import Navbar from "@/components/FixedComponents/Navbar";
 import { Tabs } from "@/components/FixedComponents/Tabs";
 import { Outlet } from "react-router";
 
+
 export default function UserLayout() {
   return (
     <div className="max-sm:h-240 h-auto w-full bg-muted flex flex-col relative overflow-hidden">

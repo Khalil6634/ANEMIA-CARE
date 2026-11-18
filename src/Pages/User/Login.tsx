@@ -47,7 +47,6 @@ export function LoginPage() {
         if (result.data) {
           localStorage.setItem("username", result.data.name);
           localStorage.setItem("nis", result.data.nis);
-          console.log("data", result.data);
         }
 
         setAlert({

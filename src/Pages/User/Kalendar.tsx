@@ -3,6 +3,9 @@ import { useTtdCalendarLogs } from "@/hooks/getDataKalendar";
 import { Check } from "lucide-react";
 import getWednesdaysInMonth from "@/libs/getWenesday";
 import type { TtdRecord, sumary } from "@/hooks/getTtdLog";
+import { format } from "date-fns";
+import { id } from "date-fns/locale";
+import { Calendar } from "lucide-react";
 
 export default function KalenderTTD() {
   const {
@@ -17,9 +20,15 @@ export default function KalenderTTD() {
   const Month = Now.getMonth();
 
   const logsScrapping = logs.data || [];
-  const summary = logs.summary || { jadwalTtd: 0, sudahDicatat: 0, belumDicatat : 0 };
+  const summary = logs.summary || {
+    jadwalTtd: 0,
+    sudahDicatat: 0,
+    belumDicatat: 0,
+  };
 
   const wenesday = getWednesdaysInMonth(Year, Month);
+  const today = new Date();
+  const day = format(today, "EEEE, MMMM, yyyy", { locale: id });
 
   const takenDates =
     logsScrapping
@@ -69,6 +78,12 @@ export default function KalenderTTD() {
 
           {/* Kolom Kanan: Box Ringkasan Bulan Ini */}
           <div className="lg:col-span-5 space-y-4">
+            <div className="w-full flex items-center gap-1">
+              <span className="p-1 text-white rounded-full bg-rose-900">
+                <Calendar size={15}/>
+              </span>
+              <h1 className="text-rose-900 text-sm font-semibold">{day}</h1>
+            </div>
             <div className="bg-rose-50/60 border border-rose-100 p-5 sm:p-6 rounded-2xl space-y-4 h-full flex flex-col justify-center">
               <h3 className="font-bold text-rose-900 text-sm sm:text-base">
                 Ringkasan Bulan Ini
